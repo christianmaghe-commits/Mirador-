@@ -113,12 +113,36 @@ select{font-size:.85rem;text-overflow:ellipsis}
 .perks{display:grid;gap:12px;margin:0 0 28px}@media(min-width:700px){.perks{grid-template-columns:repeat(3,1fr)}}
 .perk{display:flex;gap:14px;align-items:center;background:var(--card);border:2px solid var(--red);border-radius:14px;padding:16px 18px;font-weight:700;line-height:1.35}.perk i{font-style:normal;font-size:1.8rem}
 .vtxt ul{padding-left:20px;margin:0 0 16px}
+/* ===== V12 : animations complémentaires (CSS natif, aucune bibliothèque) ===== */
+.pgin{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--navy2);pointer-events:none;animation:pgo .6s .2s ease forwards}
+.pgin img{width:84px;height:56px;background:#fff;border-radius:14px;padding:5px;object-fit:contain;animation:pgl .5s ease both}
+@keyframes pgo{to{opacity:0;visibility:hidden}}@keyframes pgl{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+.sp{position:fixed;top:0;left:0;right:0;height:3px;z-index:90;background:linear-gradient(90deg,var(--red),#ff8a95);transform:scaleX(var(--p,0));transform-origin:0 50%;pointer-events:none}
+.hero h1{animation:none}.hero h1 .wd{display:inline-block;opacity:0;transform:translateY(.45em);animation:wi .75s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.4s + var(--i)*.06s)}
+@keyframes wi{to{opacity:1;transform:none}}
+.hv{display:none}
+@media(min-width:1300px){.hv{display:block;position:absolute;top:415px;right:max(24px,calc((100% - 1120px)/2));width:280px;aspect-ratio:4/3;border-radius:20px;overflow:hidden;box-shadow:0 30px 70px -25px #000c,0 0 0 1px #ffffff26;z-index:1}
+.hv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}.hv img.on{opacity:1;animation:kb 7s ease-out forwards}}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.1)}}
+.afig{overflow:hidden;border-radius:14px}
+.imgr{opacity:0;filter:blur(6px);transition:opacity 1s ease,filter 1s ease}.imgr.in{opacity:1;filter:none;animation:zs 12s ease-out .1s forwards}
+@keyframes zs{from{transform:scale(1.07)}to{transform:scale(1.12)}}
+.card{position:relative}.card::before{content:"";position:absolute;left:0;top:0;height:3px;width:0;border-radius:14px 14px 0 0;background:linear-gradient(90deg,var(--red),#ff8a95);transition:width .5s ease}.card:hover::before{width:100%}
+.ic{display:inline-block}.rv.in .ic{animation:fl 4s ease-in-out infinite;animation-delay:var(--d,0s)}@keyframes fl{50%{transform:translateY(-4px) rotate(-5deg)}}
+@media(hover:hover) and (pointer:fine){.card.tl{transition:transform .2s ease-out,border-color .2s,box-shadow .3s}.card.tl:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px);box-shadow:0 22px 40px -24px #0b2a5b99}}
+.btn{position:relative;overflow:hidden}.btn::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:40%;background:linear-gradient(100deg,transparent,#ffffff55,transparent);transform:skewX(-20deg) translateX(-150%);pointer-events:none}.btn:hover::after{transform:skewX(-20deg) translateX(450%);transition:transform .8s ease}.btn:active{transform:scale(.97)}
+nav.open a{animation:ni .38s both cubic-bezier(.2,.7,.2,1);animation-delay:calc(var(--n,0)*.05s)}@keyframes ni{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+#burger{transition:transform .35s ease}#burger.x{transform:rotate(90deg)}
+.land{animation:land .7s ease both}@keyframes land{from{opacity:.45;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.pgin,.sp{display:none}}
 </style>
 <meta name="theme-color" content="#071a3a">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"MIRADOR GLOBAL INVESTISSEMENTS","url":"https://christianmaghe-commits.github.io/Mirador-/","telephone":"+22604945032","email":"christianmaghe@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Wemtenga, derrière la gare TSR","addressLocality":"Ouagadougou","addressCountry":"BF"},"openingHours":"Mo-Su 07:30-18:00","sameAs":["https://www.facebook.com/christian.maghe.9","https://www.tiktok.com/@mirador.officiel5"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Découvrez MIRADOR GLOBAL INVESTISSEMENTS","description":"Présentation vidéo de MIRADOR GLOBAL INVESTISSEMENTS : mécatronique et diagnostic automobile, électronique, domotique, formation et solutions numériques.","thumbnailUrl":"https://christianmaghe-commits.github.io/Mirador-/presentation-mirador-poster.webp","contentUrl":"https://christianmaghe-commits.github.io/Mirador-/presentation-mirador.mp4","uploadDate":"2026-11-14","duration":"PT34S"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Pourquoi un site web professionnel ?","description":"Vidéo MIRADOR GLOBAL INVESTISSEMENTS : crédibilité, visibilité 24h/24, conversion et compatibilité d'un site web professionnel.","thumbnailUrl":"https://christianmaghe-commits.github.io/Mirador-/pub-sites-web-poster.webp","contentUrl":"https://christianmaghe-commits.github.io/Mirador-/pub-sites-web.mp4","uploadDate":"2026-11-24","duration":"PT32S"}</script>
 </head>
 <body>
+<div class="pgin" aria-hidden="true"><img src="logo.webp" alt=""></div>
 <noscript><p style="margin:70px 20px 0;padding:10px 14px;background:#F2F5FA;color:#14213d;border-radius:8px;font-size:.9rem">JavaScript est désactivé : le menu et les formulaires sont indisponibles. Contactez-nous sur WhatsApp : <a href="https://wa.me/22604945032">+226 04 94 50 32</a>.</p></noscript>
 <header><div class="w bar">
 <a class="logo" href="#accueil" style="display:flex;align-items:center;gap:10px"><img src="logo.webp" alt="Logo Mirador Global Investissements" width="60" height="40" style="background:#fff;border-radius:10px;padding:3px;object-fit:contain"><span>MIRADOR <b>GLOBAL</b></span></a>
@@ -127,7 +151,7 @@ select{font-size:.85rem;text-overflow:ellipsis}
 </div></header>
 
 <main id="accueil">
-<div class="hero"><div class="w">
+<div class="hero"><div class="hv" aria-hidden="true"><img class="on" src="diagnostic.webp" alt="" loading="lazy" decoding="async"><img src="salle-formation.webp" alt="" loading="lazy" decoding="async"><img src="alimentation.webp" alt="" loading="lazy" decoding="async"><img src="fondateur.webp" alt="" loading="lazy" decoding="async"></div><div class="w">
 <svg viewBox="0 0 520 300" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M20 210h60l40-70h160l50 70h120M80 210a38 38 0 1 0 .1 0M390 210a38 38 0 1 0 .1 0M140 140l-20-50h120M180 60v40M240 90h100M300 90v-40h60"></path><circle cx="360" cy="50" r="10"></circle><circle cx="180" cy="60" r="10"></circle></svg>
 <h1>Sites web professionnels, services numériques et solutions technologiques.</h1>
 <p>Création de sites web, contenus publicitaires avec l'IA, formation numérique, et toujours notre expertise en mécatronique automobile, électronique et domotique.</p>
@@ -153,6 +177,14 @@ select{font-size:.85rem;text-overflow:ellipsis}
 <p class="lead">Transformez vos idées en solutions digitales performantes et sur mesure.</p>
 <h3 style="margin:0 0 12px">Les avantages de notre offre</h3>
 <div class="perks"><div class="perk"><i aria-hidden="true">&#127873;</i><span>1 page Facebook professionnelle offerte</span></div><div class="perk"><i aria-hidden="true">&#9993;&#65039;</i><span>20 e-mails professionnels offerts</span></div><div class="perk"><i aria-hidden="true">&#9201;&#65039;</i><span>Livraison dans les délais convenus</span></div></div>
+<div class="vgrid" style="margin:0 0 36px">
+<div class="vcol"><div class="vp" id="vp2" style="aspect-ratio:720/1280"><video id="pv2" controls preload="none" playsinline poster="pub-sites-web-poster.webp" width="720" height="1280" aria-label="Vidéo : pourquoi un site web professionnel ?"><source src="pub-sites-web.mp4" type="video/mp4"><a href="pub-sites-web.mp4">Télécharger la vidéo</a></video>
+<button class="vplay" id="vplay2" type="button" aria-label="Lire la vidéo : pourquoi un site web professionnel ?"><span aria-hidden="true">&#9654;</span></button></div></div>
+<div class="vtxt"><h3>Pourquoi un site web professionnel ?</h3>
+<ul><li><b>Crédibilité :</b> une image professionnelle dès le premier regard</li><li><b>Visibilité 24h/24 :</b> votre vitrine ouverte jour et nuit</li><li><b>Conversion :</b> transformez vos visiteurs en clients</li><li><b>Compatibilité :</b> mobile, tablette et ordinateur</li></ul>
+<p class="note">Vidéo de 32 secondes, environ 3.3 Mo : elle ne se charge que lorsque vous la lancez.</p>
+<a class="btn red" data-wa="Bonjour Mirador, je souhaite un devis pour un site web professionnel." href="https://wa.me/22604945032?text=Bonjour%20Mirador%2C%20je%20souhaite%20un%20devis%20pour%20un%20site%20web%20professionnel." target="_blank" rel="noopener">Demander un devis</a></div>
+</div>
 <div class="grid" style="align-items:start">
 <figure class="afig"><img src="affiche-applications-web.webp" alt="Affiche MIRADOR GLOBAL INVESTISSEMENTS : création de sites web professionnels et développement d'applications web" width="1199" height="1312" loading="lazy" decoding="async"></figure>
 <div>
@@ -356,9 +388,25 @@ const H=document.querySelector("header");addEventListener("scroll",()=>{H.classL
 
 
 <script>
-(()=>{const w=document.getElementById("vp"),v=document.getElementById("pv"),b=document.getElementById("vplay");if(!w||!v||!b)return;
-v.controls=false;w.classList.add("enh");
-b.addEventListener("click",()=>{v.preload="auto";v.controls=true;w.classList.add("playing");const p=v.play();if(p&&p.catch)p.catch(()=>{})});
-v.addEventListener("ended",()=>{w.classList.remove("playing");v.controls=false;v.preload="none";v.load()})})();
+(()=>{const ps=[...document.querySelectorAll(".vp")];
+ps.forEach(w=>{const v=w.querySelector("video"),b=w.querySelector(".vplay");if(!v||!b)return;v.controls=false;w.classList.add("enh");
+b.addEventListener("click",()=>{ps.forEach(o=>{const ov=o.querySelector("video");if(o!==w&&ov&&!ov.paused)ov.pause()});v.preload="auto";v.controls=true;w.classList.add("playing");const p=v.play();if(p&&p.catch)p.catch(()=>{})});
+v.addEventListener("ended",()=>{w.classList.remove("playing");v.controls=false;v.preload="none";v.load()})})})();
+</script>
+<script>
+(()=>{const rm=matchMedia("(prefers-reduced-motion: reduce)").matches,$=(s,c=document)=>[...c.querySelectorAll(s)];
+const h1=document.querySelector(".hero h1");if(h1&&!rm){const t=h1.textContent.trim();h1.setAttribute("aria-label",t);h1.innerHTML=t.split(/\s+/).map((w,i)=>`<span class="wd" aria-hidden="true" style="--i:${i}">${w}</span>`).join(" ")}
+const imgs=$(".afig img,#prod img,#proj img,#imgf,#imgs");
+imgs.forEach(i=>{if(!i.parentNode.classList.contains("afig")){const c=getComputedStyle(i),f=document.createElement("div");f.className="imfr";f.style.cssText="overflow:hidden;border-radius:"+c.borderRadius+";margin:"+c.margin+";max-width:"+(c.maxWidth==="none"?"100%":c.maxWidth);i.style.margin="0";i.parentNode.insertBefore(f,i);f.appendChild(i)}i.classList.add("imgr");if(rm)i.classList.add("in")});
+if(!rm){const vis=new Set(),io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");vis.add(e.target)}else vis.delete(e.target)}),{rootMargin:"60px 0px"});imgs.forEach(i=>io.observe(i));
+let tk=0;const par=()=>{tk=0;const H=innerHeight;vis.forEach(i=>{const r=i.getBoundingClientRect(),d=((r.top+r.height/2)-H/2)/H;i.style.translate="0 "+Math.max(-6,Math.min(6,d*-12)).toFixed(1)+"px"})};
+addEventListener("scroll",()=>{if(!tk)tk=requestAnimationFrame(par)},{passive:true})}
+const hv=document.querySelector(".hv");if(hv&&!rm&&matchMedia("(min-width:1300px)").matches){const s=$("img",hv);let k=0;setInterval(()=>{if(document.hidden)return;s[k].classList.remove("on");k=(k+1)%s.length;void s[k].offsetWidth;s[k].classList.add("on")},5200)}
+$(".ic").forEach((e,i)=>e.style.setProperty("--d",(i%6)*.4+"s"));
+if(!rm&&matchMedia("(hover:hover) and (pointer:fine)").matches)$(".card").forEach(c=>{c.classList.add("tl");let f=0;c.addEventListener("pointermove",e=>{if(f)return;f=requestAnimationFrame(()=>{f=0;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.setProperty("--ry",(x*6).toFixed(2)+"deg");c.style.setProperty("--rx",(-y*6).toFixed(2)+"deg")})});c.addEventListener("pointerleave",()=>{c.style.setProperty("--rx","0deg");c.style.setProperty("--ry","0deg")})});
+const nav=document.getElementById("nav"),bg=document.getElementById("burger");if(nav&&bg){$("a",nav).forEach((a,i)=>a.style.setProperty("--n",i));bg.addEventListener("click",()=>{const o=nav.classList.contains("open");bg.classList.toggle("x",o);bg.textContent=o?"\u2715":"\u2630"});nav.addEventListener("click",()=>{bg.classList.remove("x");bg.textContent="\u2630"})}
+const sp=document.createElement("div");sp.className="sp";document.body.appendChild(sp);let pt=0;const up=()=>{pt=0;const m=document.documentElement.scrollHeight-innerHeight;sp.style.setProperty("--p",m>0?Math.min(1,scrollY/m):0)};addEventListener("scroll",()=>{if(!pt)pt=requestAnimationFrame(up)},{passive:true});up();
+if(!rm)document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute("href");if(id.length<2)return;const t=document.querySelector(id);if(!t)return;setTimeout(()=>{t.classList.remove("land");void t.offsetWidth;t.classList.add("land")},380)});
+})();
 </script>
 </body></html>
