@@ -140,6 +140,7 @@ nav.open a{animation:ni .38s both cubic-bezier(.2,.7,.2,1);animation-delay:calc(
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"MIRADOR GLOBAL INVESTISSEMENTS","url":"https://christianmaghe-commits.github.io/Mirador-/","telephone":"+22604945032","email":"christianmaghe@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Wemtenga, derrière la gare TSR","addressLocality":"Ouagadougou","addressCountry":"BF"},"openingHours":"Mo-Su 07:30-18:00","sameAs":["https://www.facebook.com/christian.maghe.9","https://www.tiktok.com/@mirador.officiel5"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Découvrez MIRADOR GLOBAL INVESTISSEMENTS","description":"Présentation vidéo de MIRADOR GLOBAL INVESTISSEMENTS : mécatronique et diagnostic automobile, électronique, domotique, formation et solutions numériques.","thumbnailUrl":"https://christianmaghe-commits.github.io/Mirador-/presentation-mirador-poster.webp","contentUrl":"https://christianmaghe-commits.github.io/Mirador-/presentation-mirador.mp4","uploadDate":"2026-11-14","duration":"PT34S"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Pourquoi un site web professionnel ?","description":"Vidéo MIRADOR GLOBAL INVESTISSEMENTS : crédibilité, visibilité 24h/24, conversion et compatibilité d'un site web professionnel.","thumbnailUrl":"https://christianmaghe-commits.github.io/Mirador-/pub-sites-web-poster.webp","contentUrl":"https://christianmaghe-commits.github.io/Mirador-/pub-sites-web.mp4","uploadDate":"2026-11-24","duration":"PT32S"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Découvrez MIRADOR en vidéo","description":"Découvrez nos formations pratiques en mécanique automobile, électricité automobile et diagnostic automobile avec MIRADOR AUTOMOBILE. Développez vos compétences et préparez votre avenir professionnel.","thumbnailUrl":"https://christianmaghe-commits.github.io/Mirador-/formateur-mirador-poster.webp","contentUrl":"https://christianmaghe-commits.github.io/Mirador-/formateur-mirador.mp4","uploadDate":"2026-12-04","duration":"PT56S"}</script>
 </head>
 <body>
 <div class="pgin" aria-hidden="true"><img src="logo.webp" alt=""></div>
@@ -211,6 +212,16 @@ nav.open a{animation:ni .38s both cubic-bezier(.2,.7,.2,1);animation-delay:calc(
 <ul><li>Mécatronique, électronique et diagnostic automobile</li><li>Domotique : confort et sécurité</li><li>Sites web professionnels et solutions numériques</li><li>Formation</li></ul>
 <p class="note" style="color:#9fb0d0">Vidéo de 34 secondes, environ 11 Mo : elle ne se charge que lorsque vous la lancez.</p>
 <a class="btn wa" data-wa="Bonjour MIRADOR GLOBAL INVESTISSEMENTS, je souhaite avoir plus d'informations sur vos services." href="https://wa.me/22604945032?text=Bonjour%20MIRADOR%20GLOBAL%20INVESTISSEMENTS%2C%20je%20souhaite%20avoir%20plus%20d'informations%20sur%20vos%20services." target="_blank" rel="noopener">Nous contacter sur WhatsApp</a></div>
+</div></div></section>
+
+<section id="formateur"><div class="w">
+<h2>Découvrez MIRADOR en vidéo</h2>
+<div class="vgrid">
+<div class="vcol"><div class="vp" id="vp3" style="aspect-ratio:720/1280"><video id="pv3" controls preload="metadata" playsinline poster="formateur-mirador-poster.webp" width="720" height="1280" aria-label="Vidéo de présentation du formateur de MIRADOR AUTOMOBILE"><source src="formateur-mirador.mp4" type="video/mp4"><a href="formateur-mirador.mp4">Télécharger la vidéo</a></video>
+<button class="vplay" id="vplay3" type="button" aria-label="Lire la vidéo du formateur de MIRADOR AUTOMOBILE"><span aria-hidden="true">&#9654;</span></button></div></div>
+<div class="vtxt"><p class="lead">Découvrez nos formations pratiques en mécanique automobile, électricité automobile et diagnostic automobile avec MIRADOR AUTOMOBILE. Développez vos compétences et préparez votre avenir professionnel.</p>
+<p class="note">Vidéo de 56 secondes, environ 10 Mo.</p>
+<div class="row"><a class="btn red" href="#session2027">Voir la session de janvier 2027</a><a class="btn wa" data-wa="Bonjour Mirador, je souhaite des informations sur la formation en mécatronique automobile." href="https://wa.me/22604945032?text=Bonjour%20Mirador%2C%20je%20souhaite%20des%20informations%20sur%20la%20formation%20en%20m%C3%A9catronique%20automobile." target="_blank" rel="noopener">Nous contacter sur WhatsApp</a></div></div>
 </div></div></section>
 
 <section id="services" class="alt"><div class="w">
@@ -402,9 +413,9 @@ const H=document.querySelector("header");addEventListener("scroll",()=>{H.classL
 
 <script>
 (()=>{const ps=[...document.querySelectorAll(".vp")];
-ps.forEach(w=>{const v=w.querySelector("video"),b=w.querySelector(".vplay");if(!v||!b)return;v.controls=false;w.classList.add("enh");
+ps.forEach(w=>{const v=w.querySelector("video"),b=w.querySelector(".vplay");if(!v||!b)return;v.dataset.pl=v.getAttribute("preload")||"none";v.controls=false;w.classList.add("enh");
 b.addEventListener("click",()=>{ps.forEach(o=>{const ov=o.querySelector("video");if(o!==w&&ov&&!ov.paused)ov.pause()});v.preload="auto";v.controls=true;w.classList.add("playing");const p=v.play();if(p&&p.catch)p.catch(()=>{})});
-v.addEventListener("ended",()=>{w.classList.remove("playing");v.controls=false;v.preload="none";v.load()})})})();
+v.addEventListener("ended",()=>{w.classList.remove("playing");v.controls=false;v.preload=v.dataset.pl||"none";v.load()})})})();
 </script>
 <script>
 (()=>{const rm=matchMedia("(prefers-reduced-motion: reduce)").matches,$=(s,c=document)=>[...c.querySelectorAll(s)];
